@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Klendris (Beta) — Stock analysis, scripting &amp; backtesting for Windows</title>
+<meta name="description" content="Klendris is a Windows desktop application for stock chart analysis, JavaScript scripting and MetaTrader-style backtesting. Free closed-source beta — download the installer.">
+<meta property="og:title" content="Klendris (Beta) — Stock analysis, scripting &amp; backtesting">
+<meta property="og:description" content="Interactive charts, TA-Lib scripting, support/resistance detection and a shared-account backtester in one native Windows app.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://quantflow-labs.github.io/">
+<meta property="og:image" content="https://quantflow-labs.github.io/assets/hero-poster.png">
+<link rel="icon" href="assets/hero-poster.png">
+<style>
+  :root{
+    --bg:#0a101d; --bg2:#0e1626; --panel:#111c30; --line:#22314d;
+    --text:#e8eef8; --muted:#9fb0c9; --accent:#34d399; --accent2:#38bdf8;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+    background:radial-gradient(1200px 600px at 80% -10%,#14324a 0%,var(--bg) 55%) var(--bg);
+    color:var(--text);line-height:1.55}
+  a{color:var(--accent2);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+  header{position:sticky;top:0;z-index:10;backdrop-filter:blur(10px);
+    background:rgba(10,16,29,.78);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;gap:16px;height:62px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.05rem;color:var(--text)}
+  .brand:hover{text-decoration:none}
+  .logo{width:32px;height:32px;border-radius:9px;background:#17263d;display:grid;place-items:center;border:1px solid var(--line)}
+  .navlinks{margin-left:auto;display:flex;gap:22px;align-items:center;font-size:.95rem}
+  .navlinks a{color:var(--muted)}
+  .navlinks a:hover{color:var(--text);text-decoration:none}
+  .btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:10px 20px;
+    font-weight:600;border:1px solid transparent;transition:transform .15s ease, box-shadow .15s ease}
+  .btn:hover{text-decoration:none;transform:translateY(-1px)}
+  .btn-primary{background:linear-gradient(135deg,var(--accent),#10b981);color:#06251a;box-shadow:0 8px 24px rgba(52,211,153,.25)}
+  .btn-ghost{border-color:var(--line);color:var(--text);background:rgba(255,255,255,.03)}
+  .btn-small{padding:7px 16px;font-size:.9rem}
+  .hero{padding:84px 0 40px;text-align:center}
+  .eyebrow{display:inline-block;font-size:.78rem;letter-spacing:.16em;font-weight:700;color:var(--accent);
+    border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:rgba(52,211,153,.07)}
+  h1{font-size:clamp(2.1rem,5.2vw,3.6rem);line-height:1.08;margin:22px auto 14px;max-width:820px;font-weight:800}
+  h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lede{color:var(--muted);font-size:1.12rem;max-width:660px;margin:0 auto 28px}
+  .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .meta{margin-top:22px;color:var(--muted);font-size:.9rem;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .meta span{border:1px solid var(--line);border-radius:999px;padding:4px 12px;background:rgba(255,255,255,.02)}
+  section{padding:56px 0}
+  h2{font-size:clamp(1.5rem,3vw,2.1rem);margin:0 0 10px;font-weight:750}
+  .sub{color:var(--muted);max-width:700px;margin:0 0 30px}
+  .video-frame{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);
+    box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 6px rgba(52,211,153,.05);background:#000}
+  .video-frame video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+  .caption{color:var(--muted);font-size:.9rem;text-align:center;margin-top:12px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+  .card{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);
+    border-radius:var(--radius);padding:24px;transition:border-color .2s ease,transform .2s ease}
+  .card:hover{border-color:#2f4568;transform:translateY(-3px)}
+  .card h3{margin:14px 0 6px;font-size:1.05rem}
+  .card p{margin:0;color:var(--muted);font-size:.95rem}
+  .icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+    background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.25)}
+  .split{display:grid;grid-template-columns:1fr 1.1fr;gap:36px;align-items:center}
+  @media (max-width:840px){.split{grid-template-columns:1fr}}
+  .shot{border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .shot img{display:block;width:100%}
+  .shot figcaption{padding:10px 14px;font-size:.85rem;color:var(--muted);background:var(--panel)}
+  ul.tight{margin:0;padding-left:18px;color:var(--muted)}
+  ul.tight li{margin:6px 0}
+  .panel{background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+  .band{text-align:center}
+  footer{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--muted);font-size:.9rem}
+  .foot{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+  .foot nav{margin-left:auto;display:flex;gap:18px}
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <span class="logo" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="13" width="4" height="7" rx="1" fill="#34d399"/><rect x="10" y="9" width="4" height="11" rx="1" fill="#34d399"/><rect x="17" y="5" width="4" height="15" rx="1" fill="#38bdf8"/></svg>
+      </span>
+      Klendris <span style="color:var(--muted);font-weight:500">Beta</span>
+    </a>
+    <nav class="navlinks">
+      <a href="#film">Film</a>
+      <a href="#features">Features</a>
+      <a href="#scripting">Scripting</a>
+      <a href="#feedback">Feedback</a>
+      <a class="btn btn-primary btn-small" href="https://github.com/QuantFlow-Labs/Klendris-Releases/releases/download/v0.1.0-beta.1/KlendrisSetup.exe">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <span class="eyebrow">CLOSED-SOURCE BETA · WINDOWS</span>
+    <h1>Stock analysis, scripting &amp; backtesting — <span class="grad">in one native app</span></h1>
+    <p class="lede">Klendris brings interactive charts, TA-Lib-powered JavaScript strategies,
+      multi-timeframe support/resistance and a MetaTrader-style shared-account backtester
+      to your Windows desktop.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://github.com/QuantFlow-Labs/Klendris-Releases/releases/download/v0.1.0-beta.1/KlendrisSetup.exe">Download KlendrisSetup.exe</a>
+      <a class="btn btn-ghost" href="#film">Watch the film ↓</a>
+    </div>
+    <div class="meta">
+      <span>Windows 10 1809+ / 11 · 64-bit</span>
+      <span>Per-user install, no admin needed</span>
+      <span>Free during beta</span>
+      <span>English · Nederlands · Deutsch · Français</span>
+    </div>
+  </div>
+
+  <section id="film" style="padding-top:16px">
+    <div class="wrap">
+      <div class="video-frame reveal">
+        <video controls preload="metadata" poster="assets/hero-poster.png">
+          <source src="assets/promo.mp4" type="video/mp4">
+          Your browser does not support HTML video.
+        </video>
+      </div>
+      <p class="caption">Klendris in about a minute — charts, indicators, a script run and the backtest, with English narration.</p>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <h2 class="reveal">Built for chart-driven workflows</h2>
+      <p class="sub reveal">Everything runs locally on your machine, with cached market data
+        and optional live data via Interactive Brokers TWS / IB Gateway.</p>
+      <div class="grid">
+        <article class="card reveal">
+          <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" stroke-linecap="round"/></svg></div>
+          <h3>Charts &amp; indicators</h3>
+          <p>Candlesticks with SMA/EMA/WMA and Bollinger overlays, RSI, MACD, Stochastic, ATR, ADX and CCI panels, plus a fixed-height volume strip with automatic spike highlighting.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2"><path d="M3 8h18M3 16h18" stroke-linecap="round" stroke-dasharray="3 3"/><path d="M5 8v8M19 8v8" stroke-linecap="round"/></svg></div>
+          <h3>Support &amp; resistance</h3>
+          <p>Two detectors side by side: classic swing/pivot zones and an advanced prominence-filtered engine with period extremes and touch markers.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2"><path d="m8 8-4 4 4 4M16 8l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3>Script engine</h3>
+          <p>JavaScript strategies with TA-Lib indicators, multi-timeframe access via <code>ctx.tf(...)</code>, backtest-safe S/R and volume-spike APIs, and an AI prompt assistant.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2"><path d="M3 19h18M5 19V9l5-4 4 3 5-3v14" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3>Shared-account backtester</h3>
+          <p>One MetaTrader-style cash pool across all symbols: positions per symbol, partial fills when margin runs out, commissions, slippage and leverage — with per-symbol statistics.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5" stroke-linecap="round"/></svg></div>
+          <h3>Screener &amp; data</h3>
+          <p>TWS scanner, formula screener, watchlists and universes with local SQLite caching — browse results, then open any row straight into its chart.</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg></div>
+          <h3>Native &amp; local</h3>
+          <p>A fast, offline-capable Qt/C++ desktop app. Your settings, scripts and cached data stay on your machine; live data via IB Gateway is optional.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="scripting" style="padding-top:8px">
+    <div class="wrap split">
+      <div class="reveal">
+        <h2>See what your script actually does</h2>
+        <p class="sub" style="margin-bottom:18px">Strategies register their own series with
+          <code>ctx.plot</code> / <code>ctx.plotPanel</code>. Click any signal or trade row and the
+          Script-result chart shows that exact moment — with the script's overlays and panels,
+          and nothing else.</p>
+        <ul class="tight">
+          <li>Backtest-safe APIs: <code>levelsAt(i)</code>, <code>isSpikeAt(i)</code>, <code>accountAt(i)</code></li>
+          <li>One shared account across the whole run, exactly like the final backtest</li>
+          <li>Oscillators belong in panels — plotting RSI on the price axis is a hard error, by design</li>
+        </ul>
+      </div>
+      <figure class="shot reveal" style="margin:0">
+        <img src="assets/result-tab.png" alt="Klendris Script-result chart showing a script's own SMA overlay and RSI panel" loading="lazy">
+        <figcaption>Script-result chart: only the series the script itself registered — here a magenta SMA overlay and its RSI panel.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="beta" style="padding-top:8px">
+    <div class="wrap">
+      <div class="panel reveal">
+        <h2 style="margin-top:0">Beta, honestly</h2>
+        <p class="sub" style="margin-bottom:16px">Klendris is closed-source beta software, free to use during
+          the beta period. It may contain defects and change between releases; analysis and backtest
+          results are historical simulations, not financial advice.</p>
+        <ul class="tight">
+          <li>Windows 10 version 1809 or newer / Windows 11, 64-bit · ~250 MB installed</li>
+          <li>Unsigned installer: SmartScreen may warn — choose “More info → Run anyway” for downloads from the official release page</li>
+          <li>Full terms: see the <a href="https://github.com/QuantFlow-Labs/Klendris-Releases/blob/main/LICENSE">beta license</a> in the releases repository</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="feedback" style="padding-top:8px">
+    <div class="wrap band reveal">
+      <h2>Help shape the beta</h2>
+      <p class="sub" style="margin-left:auto;margin-right:auto">Found a bug or have an idea? Beta testers are warmly
+        invited to join the conversation — every report helps prioritize what comes next.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://github.com/QuantFlow-Labs/Klendris-Releases/issues">Report a bug / share feedback</a>
+        <a class="btn btn-ghost" href="https://github.com/QuantFlow-Labs/Klendris-Releases/releases">All releases</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© <span id="year">2026</span> QuantFlow-Labs · Klendris (Beta)</span>
+    <nav>
+      <a href="https://github.com/QuantFlow-Labs/Klendris-Releases">Downloads</a>
+      <a href="https://github.com/QuantFlow-Labs/Klendris-Releases/issues">Feedback</a>
+      <a href="https://github.com/QuantFlow-Labs/Klendris">Source repository</a>
+    </nav>
+  </div>
+  <div class="wrap" style="margin-top:10px;font-size:.82rem">
+    Trading and investing involve risk of loss. Klendris is an analysis tool, not financial advice.
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+  }
+</script>
+</body>
+</html>
